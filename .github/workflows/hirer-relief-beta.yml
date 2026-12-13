@@ -1,0 +1,35 @@
+name: Hirer–Relief beta checks
+on:
+  push:
+    branches: [development/hirer-relief-beta]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          node --check hirer-relief-engine.js
+          node --check hirer-relief.js
+          node hirer-relief.test.cjs
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re
+          class P(HTMLParser):
+              def __init__(self): super().__init__(); self.ids=[]; self.refs=[]
+              def handle_starttag(self,t,a):
+                  d=dict(a)
+                  if 'id' in d: self.ids.append(d['id'])
+                  if t=='script': self.refs.append(d.get('src'))
+          s=Path('hirer-relief.html').read_text(); p=P(); p.feed(s)
+          assert len(p.ids)==len(set(p.ids))
+          assert all(r and Path(r).is_file() for r in p.refs)
+          assert all(x in p.ids for x in re.findall(r'\$\("([^"]+)"\)',Path('hirer-relief.js').read_text()))
+          assert "connect-src 'none'" in s
+          assert 'href="hirer-relief.html"' in Path('index.html').read_text()
+          print('PASS: local assets, element references, privacy policy and homepage link.')
+          PY
