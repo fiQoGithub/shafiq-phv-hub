@@ -1,0 +1,22 @@
+name: Hirer–Relief pilot browser checks
+on:
+  push:
+    branches: [development/hirer-relief-pilot]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          node --check hirer-relief.js
+          node hirer-relief.test.cjs
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          npx playwright install chromium --with-deps
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          for i in {1..10}; do curl -fsS http://127.0.0.1:8765/hirer-relief.html >/dev/null && break; sleep 1; done
+          node hirer-relief.browser.cjs

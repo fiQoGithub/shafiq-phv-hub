@@ -10,3 +10,5 @@ const s=e.settlement({rental:"45",parking:"3",includeFuel:true,expenses:[{catego
 assert.throws(()=>e.settlement({rental:"",parking:"0"}));assert.throws(()=>e.settlement({rental:"0",parking:"0",includeFuel:true},null));assert.throws(()=>e.settlement({rental:"0",parking:"0",expenses:[{category:"Toll",amount:"10",percent:"101",payer:"H"}]}));
 assert.equal(e.shift({date:"2026-12-14",from:"2026-12-14T07:00",to:"2026-12-14T19:00",start:"120000",end:"120180"}).distance,180);
 assert.throws(()=>e.shift({date:"2026-12-14",from:"2026-12-14T07:00",to:"2026-12-14T06:00",start:"120000",end:"120180"}));console.log("PASS: fuel allocation, gaps/overlaps, FX, rounding, both payers, settlement and shift validation.");
+
+assert.throws(()=>e.shift({date:"2026-01-15",from:"2026-01-15T07:00",to:"2026-01-15T19:00",start:"100050",end:"100250",cashOpen:"-1"}));assert.throws(()=>e.fuel({...x,cost:"0",currency:"MYR",fxMode:"actual",actual:"80"}));
