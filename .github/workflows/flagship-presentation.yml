@@ -1,0 +1,24 @@
+name: Flagship presentation checks
+on:
+  push:
+    branches: [development/flagship-hirer-relief]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('index.html').read_text()
+          assert s.index('id="hirer-relief-log"') < s.index('Explore the Knowledge &amp; Learning Hub') < s.index('Other practical driver tools')
+          assert s.count('id="hirer-relief-log"')==1
+          assert 'FLAGSHIP TOOL' in s and 'href="hirer-relief.html"' in s
+          for x in ['knowledge-centre.html','content-creators.html','fuel-optimiser.html','phv-tracker-v1.html','ev-calculator.html','id="feedback"']:
+              assert x in s,x
+          print('PASS: flagship positioning, direct links and existing resources retained.')
+          PY
