@@ -11,7 +11,7 @@ BRANDING
 Official name: Shafiq PHV — Driver Knowledge & Technology Hub.
 Short brand: Shafiq PHV.
 Tagline: Practical tools, knowledge and community for Singapore PHV drivers.
-Community credit: Built by Shafiq (@shafiq.phv), from the PHV AI community — Joel Ng (@joelng.ai).
+Community credit: Built by Shafiq (@shafiq.mysg), from the PHV AI community — Joel Ng (@joelng.ai).
 
 FEEDBACK
 - WhatsApp opens a prepared message; the user must tap Send.
@@ -65,6 +65,6 @@ VERSION 0.7 — DARK THEME & CREATOR SHOWCASE
 - Standardised pages to a dark navy background, navy cards, light text and amber accents.
 - Added content-creators.html as a separate PHV creator showcase page.
 - Homepage PHV Content Creation card now links to the new showcase.
-- Creator page links to Shafiq (@shafiq.phv) and Joel Ng (@joelng.ai).
+- Creator page links to Shafiq (@shafiq.mysg) and Joel Ng (@joelng.ai).
 - Profile portraits are neutral initials placeholders; replace with approved TikTok profile screenshots/images when supplied.
 - Six HTML pages are now required in the repository root, including content-creators.html.
